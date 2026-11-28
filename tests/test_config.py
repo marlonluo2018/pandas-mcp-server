@@ -185,8 +185,8 @@ class TestConfigurationDefaults:
         assert ENABLE_CHART_GENERATION is True
     
     def test_enable_code_execution_default(self):
-        """Test default ENABLE_CODE_EXECUTION."""
-        assert ENABLE_CODE_EXECUTION is True
+        """Test default ENABLE_CODE_EXECUTION (off by default for safety)."""
+        assert ENABLE_CODE_EXECUTION is False
 
 
 class TestConfigurationOverrides:
