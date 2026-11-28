@@ -59,7 +59,11 @@ MEMORY_WARNING_THRESHOLD = get_env_int('PANDAS_MCP_MEMORY_WARNING_THRESHOLD', 50
 
 # Feature flags
 ENABLE_CHART_GENERATION = get_env_bool('PANDAS_MCP_ENABLE_CHART_GENERATION', True)
-ENABLE_CODE_EXECUTION = get_env_bool('PANDAS_MCP_ENABLE_CODE_EXECUTION', True)
+# run_pandas_code executes caller-supplied Python via exec() behind a substring
+# blocklist, which is bypassable by construction (getattr/import string-splitting,
+# dunder traversal, encoded payloads) -> arbitrary code execution / file read / SSRF.
+# Ship it OFF by default; operators who accept the risk opt in explicitly.
+ENABLE_CODE_EXECUTION = get_env_bool('PANDAS_MCP_ENABLE_CODE_EXECUTION', False)
 
 # MCP Server Initialization
 mcp = FastMCP("Excel-MCP-Server")
